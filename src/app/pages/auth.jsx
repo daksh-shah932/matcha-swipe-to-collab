@@ -680,7 +680,7 @@ export default function Auth() {
                     {userType === 'creator' && (
                       <>
                         <div>
-                          <label className="block mb-2" style={{ fontFamily: 'DM Mono, monospace', fontSize: '11px', color: '#6b7280', textTransform: 'uppercase' }}>
+                          <label className="block mb-2" style={{ fontFamily: 'DM Mono, monospace', fontSize: '11px', color: '#b8b9c0', textTransform: 'uppercase' }}>
                             Display Name
                           </label>
                           <div className="relative">
@@ -691,14 +691,20 @@ export default function Auth() {
                               onChange={(e) => setFormData({ ...formData, displayName: e.target.value })}
                               placeholder="Your name"
                               required
-                              className="w-full pl-12 pr-4 py-3 border border-[#e5e7eb] rounded-lg focus:border-[#3d6b45] focus:outline-none"
-                              style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '14px' }}
+                              className="w-full pl-12 pr-4 py-3 border rounded-lg focus:outline-none"
+                              style={{ 
+                                fontFamily: 'DM Sans, sans-serif', 
+                                fontSize: '14px',
+                                background: '#1c1c1e',
+                                borderColor: '#2a2a2a',
+                                color: 'white'
+                              }}
                             />
                           </div>
                         </div>
 
                         <div>
-                          <label className="block mb-3" style={{ fontFamily: 'DM Mono, monospace', fontSize: '11px', color: '#6b7280', textTransform: 'uppercase' }}>
+                          <label className="block mb-3" style={{ fontFamily: 'DM Mono, monospace', fontSize: '11px', color: '#b8b9c0', textTransform: 'uppercase' }}>
                             Social Platforms
                           </label>
                           <div className="flex flex-wrap gap-2">
@@ -709,9 +715,9 @@ export default function Auth() {
                                 onClick={() => toggleSelection('socialPlatforms', platform)}
                                 className="px-4 py-2 rounded-full transition-all"
                                 style={{
-                                  background: formData.socialPlatforms.includes(platform) ? '#c084fc' : 'white',
-                                  color: formData.socialPlatforms.includes(platform) ? 'white' : '#6b7280',
-                                  border: `1px solid ${formData.socialPlatforms.includes(platform) ? '#c084fc' : '#e5e7eb'}`,
+                                  background: formData.socialPlatforms.includes(platform) ? '#c084fc' : '#1c1c1e',
+                                  color: formData.socialPlatforms.includes(platform) ? 'white' : '#8a8f9e',
+                                  border: `1px solid ${formData.socialPlatforms.includes(platform) ? '#c084fc' : '#2a2a2a'}`,
                                   fontFamily: 'DM Mono, monospace',
                                   fontSize: '11px',
                                   textTransform: 'uppercase',
@@ -736,7 +742,7 @@ export default function Auth() {
                                   exit={{ opacity: 0, height: 0, marginTop: 0 }}
                                   transition={{ duration: 0.2 }}
                                 >
-                                  <label className="block mb-2" style={{ fontFamily: 'DM Mono, monospace', fontSize: '11px', color: '#6b7280', textTransform: 'uppercase' }}>
+                                  <label className="block mb-2" style={{ fontFamily: 'DM Mono, monospace', fontSize: '11px', color: '#b8b9c0', textTransform: 'uppercase' }}>
                                     {platform} Handle
                                   </label>
                                   <div className="relative">
@@ -749,8 +755,14 @@ export default function Auth() {
                                       onChange={(e) => updatePlatformUrl(platform, e.target.value)}
                                       placeholder={`@username or ${platform} URL`}
                                       required
-                                      className="w-full pl-12 pr-4 py-3 border border-[#e5e7eb] rounded-lg focus:border-[#c084fc] focus:outline-none"
-                                      style={{ fontFamily: 'DM Sans, sans-serif', fontSize: '14px' }}
+                                      className="w-full pl-12 pr-4 py-3 border rounded-lg focus:outline-none"
+                                      style={{ 
+                                        fontFamily: 'DM Sans, sans-serif', 
+                                        fontSize: '14px',
+                                        background: '#1c1c1e',
+                                        borderColor: '#2a2a2a',
+                                        color: 'white'
+                                      }}
                                     />
                                   </div>
                                 </motion.div>
@@ -760,7 +772,7 @@ export default function Auth() {
                         )}
 
                         <div>
-                          <label className="block mb-3" style={{ fontFamily: 'DM Mono, monospace', fontSize: '11px', color: '#6b7280', textTransform: 'uppercase' }}>
+                          <label className="block mb-3" style={{ fontFamily: 'DM Mono, monospace', fontSize: '11px', color: '#b8b9c0', textTransform: 'uppercase' }}>
                             Your Niche
                           </label>
                           <div className="flex flex-wrap gap-2">
@@ -771,9 +783,9 @@ export default function Auth() {
                                 onClick={() => toggleSelection('selectedNiches', niche)}
                                 className="px-4 py-2 rounded-full transition-all"
                                 style={{
-                                  background: formData.selectedNiches.includes(niche) ? '#c084fc' : 'white',
-                                  color: formData.selectedNiches.includes(niche) ? 'white' : '#6b7280',
-                                  border: `1px solid ${formData.selectedNiches.includes(niche) ? '#c084fc' : '#e5e7eb'}`,
+                                  background: formData.selectedNiches.includes(niche) ? '#c084fc' : '#1c1c1e',
+                                  color: formData.selectedNiches.includes(niche) ? 'white' : '#8a8f9e',
+                                  border: `1px solid ${formData.selectedNiches.includes(niche) ? '#c084fc' : '#2a2a2a'}`,
                                   fontFamily: 'DM Mono, monospace',
                                   fontSize: '11px',
                                   textTransform: 'uppercase',
@@ -786,7 +798,7 @@ export default function Auth() {
                         </div>
 
                         <div>
-                          <label className="block mb-3" style={{ fontFamily: 'DM Mono, monospace', fontSize: '11px', color: '#6b7280', textTransform: 'uppercase' }}>
+                          <label className="block mb-3" style={{ fontFamily: 'DM Mono, monospace', fontSize: '11px', color: '#b8b9c0', textTransform: 'uppercase' }}>
                             Preferred Brand Types
                           </label>
                           <div className="flex flex-wrap gap-2">
@@ -797,9 +809,9 @@ export default function Auth() {
                                 onClick={() => toggleSelection('preferredIndustries', ind)}
                                 className="px-4 py-2 rounded-full transition-all"
                                 style={{
-                                  background: formData.preferredIndustries.includes(ind) ? '#c084fc' : 'white',
-                                  color: formData.preferredIndustries.includes(ind) ? 'white' : '#6b7280',
-                                  border: `1px solid ${formData.preferredIndustries.includes(ind) ? '#c084fc' : '#e5e7eb'}`,
+                                  background: formData.preferredIndustries.includes(ind) ? '#c084fc' : '#1c1c1e',
+                                  color: formData.preferredIndustries.includes(ind) ? 'white' : '#8a8f9e',
+                                  border: `1px solid ${formData.preferredIndustries.includes(ind) ? '#c084fc' : '#2a2a2a'}`,
                                   fontFamily: 'DM Mono, monospace',
                                   fontSize: '11px',
                                   textTransform: 'uppercase',

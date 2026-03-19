@@ -2,10 +2,13 @@
 
 import { motion } from 'motion/react';
 import { useState } from 'react';
+import { useNavigate } from 'react-router';
 import TiltCard from './tilt-card';
 import SwipeCard from './swipe-card';
 
 export default function Hero() {
+  const navigate = useNavigate();
+
   return (
     <div className="relative min-h-screen overflow-hidden bg-white">
       {/* Dot grid background */}
@@ -30,21 +33,21 @@ export default function Hero() {
             <motion.div
               animate={{ scale: [1, 1.2, 1] }}
               transition={{ duration: 2, repeat: Infinity }}
-              className="w-2 h-2 rounded-full bg-[#3d6b45]"
+              className="w-2 h-2 rounded-full bg-[#3d6b45] flex-shrink-0"
             />
-            <span className="uppercase tracking-[0.1em]" style={{ fontFamily: 'DM Mono, monospace', fontSize: '11px' }}>
+            <span className="uppercase tracking-[0.1em] whitespace-nowrap" style={{ fontFamily: 'DM Mono, monospace', fontSize: '11px', fontWeight: 400 }}>
               v1.0 — now in beta
             </span>
           </motion.div>
           
           {/* Headline */}
-          <div className="flex flex-col">
+          <div className="flex flex-col max-w-full overflow-hidden">
             <motion.h1
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.1 }}
-              className="text-[88px] leading-[0.93]"
-              style={{ fontFamily: 'Syne, sans-serif', fontWeight: 800, letterSpacing: '-0.04em', color: '#111827' }}
+              className="text-[88px] leading-[0.93] overflow-hidden"
+              style={{ fontFamily: 'Syne, sans-serif', fontWeight: 800, letterSpacing: '-0.04em', color: '#111827', fontStretch: 'normal' }}
             >
               brands
             </motion.h1>
@@ -52,8 +55,8 @@ export default function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.2 }}
-              className="text-[88px] leading-[0.93]"
-              style={{ fontFamily: 'Syne, sans-serif', fontWeight: 800, letterSpacing: '-0.04em', color: '#3d6b45' }}
+              className="text-[88px] leading-[0.93] overflow-hidden"
+              style={{ fontFamily: 'Syne, sans-serif', fontWeight: 800, letterSpacing: '-0.04em', color: '#3d6b45', fontStretch: 'normal' }}
             >
               meet
             </motion.h1>
@@ -61,8 +64,8 @@ export default function Hero() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.3 }}
-              className="text-[88px] leading-[0.93]"
-              style={{ fontFamily: 'Syne, sans-serif', fontWeight: 800, letterSpacing: '-0.04em', color: '#c084fc' }}
+              className="text-[88px] leading-[0.93] overflow-hidden"
+              style={{ fontFamily: 'Syne, sans-serif', fontWeight: 800, letterSpacing: '-0.04em', color: '#c084fc', fontStretch: 'normal' }}
             >
               creators.
             </motion.h1>
@@ -73,8 +76,8 @@ export default function Hero() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.4 }}
-            className="text-[17px]"
-            style={{ fontFamily: 'DM Sans, sans-serif', fontWeight: 300, lineHeight: 1.85, color: '#111827' }}
+            className="text-[17px] max-w-full"
+            style={{ fontFamily: 'DM Sans, sans-serif', fontWeight: 300, lineHeight: 1.85, color: '#111827', wordBreak: 'normal', overflowWrap: 'break-word' }}
           >
             A hinge-style app where brands post campaigns with real budgets and creators swipe deals with full payout visibility. Chat unlocks only on a mutual match.
           </motion.p>
@@ -89,12 +92,14 @@ export default function Hero() {
             <button 
               className="px-8 py-4 text-white hover:bg-[#000]"
               style={{ background: '#111827', fontFamily: 'DM Sans, sans-serif', fontSize: '15px' }}
+              onClick={() => navigate('/dashboard')}
             >
               i'm a brand →
             </button>
             <button 
               className="px-8 py-4 text-[#0d0d0d] hover:brightness-110"
               style={{ background: '#c084fc', fontFamily: 'DM Sans, sans-serif', fontSize: '15px' }}
+              onClick={() => navigate('/creator-dashboard')}
             >
               i'm a creator →
             </button>
